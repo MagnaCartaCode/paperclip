@@ -41,6 +41,8 @@ import { PinnedNavigationList, type PinnedNavigationItem } from "./SortablePinne
 import { companyProjectsQuery } from "@/lib/company-projects-query";
 import { NavigationPinButton, type PinControls } from "./NavigationPinButton";
 import { SidebarProjectTasks } from "./SidebarProjectTasks";
+import { PluginSlotOutlet } from "@/plugins/slots";
+import { useCompany } from "@/context/CompanyContext";
 
 const NO_AGENTS: readonly Agent[] = [];
 const NO_CHATS: readonly Issue[] = [];
@@ -213,6 +215,8 @@ export function CoordinatorSidebar({ children }: { children?: ReactNode }) {
     navigationKey: recentWarmupNavigationKey,
   });
   const { openNewIssue } = useDialogActions();
+  const { selectedCompany } = useCompany();
+  const pluginContext = { companyId, companyPrefix: selectedCompany?.issuePrefix ?? null };
   const tasksPrefetchHandlers = useInboxMinePrefetchHandlers(companyId, { userId, target: "issues" });
   const chatChromeReady = useChatInitialLoadSettled();
   const attentionCount = useCoordinatorAttentionCount(companyId);
@@ -264,6 +268,7 @@ export function CoordinatorSidebar({ children }: { children?: ReactNode }) {
           </div>
           <SidebarNavItem className="design-sidebar-item" to="/decisions" label="Inbox" icon={Inbox} badge={attentionCount} badgeLabel="decisions" />
           {orderedPins.length > 0 && <PinnedNavigationList key={`${companyId}:${userId}`} items={orderedPins} userId={userId} onReorder={pinnedNavigation.reorder} onUnpin={pinnedNavigation.toggle} />}
+          <PluginSlotOutlet slotTypes={["sidebar"]} context={pluginContext} className="design-sidebar-primary" />
         </div>
         <Flyout open={moreOpen} onOpenChange={setMoreOpen}>
           <FlyoutTrigger asChild><button type="button" aria-label="More workspace pages" className="design-sidebar-item flex w-auto items-center gap-2.5 rounded-lg py-1.5 text-left transition-colors focus-visible:ring-2 focus-visible:ring-ring"><MoreHorizontal className="size-4 shrink-0" /><span>More</span></button></FlyoutTrigger>

@@ -1,10 +1,10 @@
 {
   "name": "@paperclipai/studio-recorder-plugin",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "Paperclip plugin that opens Studio Recorder from every page.",
+  "description": "Paperclip plugin that opens Studio Recorder from the sidebar.",
   "paperclipPlugin": {
     "manifest": "./dist/manifest.js",
     "worker": "./dist/worker.js",

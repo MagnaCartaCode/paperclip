@@ -32,11 +32,11 @@ Main folder/
 - While recording, takes are written to Chrome's private storage, so they survive a crash. Saving rewrites them as
   standard MP4 files without encoding them again.
 
-## The button in Paperclip
+## The link in Paperclip
 
-`paperclip-plugin/` is a Paperclip plugin that puts a **Studio Recorder** button in the top bar of every page. The
+`paperclip-plugin/` is a Paperclip plugin that puts a **Studio Recorder** link in the sidebar, below Plugins. The
 recorder opens in its own tab, because Paperclip's pages may not use the camera or share the screen. If the recorder is
-not running, the button starts it from `~/Movies/Studio Recorder`.
+not running, the link starts it from `~/Movies/Studio Recorder`.
 
 ```bash
 pnpm install && pnpm --filter @paperclipai/plugin-sdk build   # once, in the Paperclip checkout
