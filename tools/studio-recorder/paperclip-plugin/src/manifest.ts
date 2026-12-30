@@ -3,7 +3,7 @@ import type { PaperclipPluginManifestV1 } from "@paperclipai/plugin-sdk";
 const manifest: PaperclipPluginManifestV1 = {
   id: "studio-recorder",
   apiVersion: 1,
-  version: "0.2.0",
+  version: "0.3.0",
   displayName: "Studio Recorder",
   description: "Opens Studio Recorder, which films one take for YouTube and Instagram, from the sidebar.",
   author: "Studio Recorder",

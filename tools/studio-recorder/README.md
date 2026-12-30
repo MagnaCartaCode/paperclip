@@ -44,7 +44,13 @@ npm run build --prefix tools/studio-recorder/paperclip-plugin
 pnpm paperclipai plugin install "$PWD/tools/studio-recorder/paperclip-plugin"
 ```
 
-The plugin only makes sense for a Paperclip that runs on the same Mac as the recorder.
+### Paperclip on a server
+
+When Paperclip is opened under another name than `localhost`, the link opens the recorder at the same name with port
+8444. Serve the built `app/` folder there over HTTPS, for example `tailscale serve --bg --https=8444 /path/to/app`. The
+camera, the recording and the saved videos stay on the computer that shows the page; the server only sends the page.
+Cameras that Chrome does not list, such as an iPhone, need `server.py` and so work only with the recorder on the Mac.
+Settings and unsaved takes belong to each address separately.
 
 ## Where things live
 

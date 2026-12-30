@@ -1,5 +1,5 @@
 import { usePluginAction, usePluginToast, type PluginHostContext } from "@paperclipai/plugin-sdk/ui";
-import { OPEN_RECORDER_ACTION, RECORDER_URL, type RecorderStatus } from "../recorder.js";
+import { OPEN_RECORDER_ACTION, RECORDER_URL, serverRecorderUrl, type RecorderStatus } from "../recorder.js";
 
 const TAB_NAME = "studio-recorder";
 /** The look of the other links in Paperclip's sidebar. */
@@ -7,16 +7,16 @@ const LINK_CLASSES =
   "design-sidebar-item flex items-center gap-2.5 mx-2 rounded-lg px-2 py-1.5 text-left text-(length:--text-compact) font-medium transition-colors text-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-ring";
 
 /** Returns to the recorder's tab if there is one. Loading it again would interrupt a recording. */
-function openRecorderTab(): void {
+function openRecorderTab(url: string): void {
   const tab = window.open("", TAB_NAME);
-  if (!tab) throw new Error(`Chrome blocked the new tab. Allow pop-ups for this page, or open ${RECORDER_URL}`);
+  if (!tab) throw new Error(`Chrome blocked the new tab. Allow pop-ups for this page, or open ${url}`);
   let isNewTab = false;
   try {
     isNewTab = tab.location.href === "about:blank";
   } catch {
     // The recorder is another site, so its address cannot be read. That means it is already open.
   }
-  if (isNewTab) tab.location.href = RECORDER_URL;
+  if (isNewTab) tab.location.href = url;
   tab.focus();
 }
 
@@ -27,8 +27,10 @@ export function StudioRecorderLink({ context }: { context: PluginHostContext }) 
 
   async function handleClick() {
     try {
+      const serverUrl = serverRecorderUrl(window.location.hostname);
+      if (serverUrl) return openRecorderTab(serverUrl);
       const { status } = (await openRecorder({ companyId: context.companyId })) as { status: RecorderStatus };
-      if (status === "running") return openRecorderTab();
+      if (status === "running") return openRecorderTab(RECORDER_URL);
       if (status === "starting") {
         showToast({ title: "Starting Studio Recorder", body: "It opens in Chrome in a few seconds." });
         return;

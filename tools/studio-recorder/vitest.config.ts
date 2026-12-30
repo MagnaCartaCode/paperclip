@@ -5,7 +5,7 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   root: dirname(fileURLToPath(import.meta.url)),
   test: {
-    include: ["src/**/*.test.ts"],
+    include: ["src/**/*.test.ts", "paperclip-plugin/src/**/*.test.ts"],
     environment: "node",
   },
 });
