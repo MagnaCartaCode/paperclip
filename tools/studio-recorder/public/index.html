@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Studio Recorder</title>
+    <link rel="stylesheet" href="styles.css?v=10" />
+  </head>
+  <body>
+    <svg id="icons" hidden>
+      <symbol id="i-cam" viewBox="0 0 20 20">
+        <circle cx="10" cy="7" r="3.2" />
+        <path d="M3.8 17c.6-3.2 3-5 6.2-5s5.6 1.8 6.2 5" />
+      </symbol>
+      <symbol id="i-both" viewBox="0 0 20 20">
+        <rect x="2" y="4" width="10" height="12" rx="2" />
+        <rect x="14.500" y="7" width="3.500" height="6" rx="1.500" />
+      </symbol>
+      <symbol id="i-screen" viewBox="0 0 20 20">
+        <rect x="2" y="3.500" width="16" height="10.500" rx="2" />
+        <path d="M7 17h6" />
+      </symbol>
+      <symbol id="i-ipad" viewBox="0 0 20 20">
+        <rect x="4" y="2.500" width="12" height="15" rx="2" />
+        <path d="M9 15h2" />
+      </symbol>
+      <symbol id="i-mic" viewBox="0 0 20 20">
+        <rect x="7.300" y="2.500" width="5.400" height="9" rx="2.700" />
+        <path d="M4.500 9.500a5.500 5.500 0 0 0 11 0M10 15v2.500" />
+      </symbol>
+      <symbol id="i-swap" viewBox="0 0 20 20"><path d="M4 7h11l-3-3M16 13H5l3 3" /></symbol>
+      <symbol id="i-float" viewBox="0 0 20 20">
+        <rect x="2" y="3.500" width="16" height="13" rx="2" />
+        <rect x="10" y="10" width="5.500" height="4" rx="1" />
+      </symbol>
+      <symbol id="i-set" viewBox="0 0 20 20">
+        <path d="M3 6h7M14 6h3M3 14h3M10 14h7" />
+        <circle cx="12" cy="6" r="2" />
+        <circle cx="8" cy="14" r="2" />
+      </symbol>
+      <symbol id="i-next" viewBox="0 0 20 20"><path d="m8 6 4 4-4 4" /></symbol>
+      <symbol id="i-down" viewBox="0 0 20 20"><path d="m6 8 4 4 4-4" /></symbol>
+    </svg>
+    <div class="segmented" id="formats" role="group" aria-label="Videos to record">
+      <button data-formats="hv">Both</button><button data-formats="h">YouTube only</button
+      ><button data-formats="v">Instagram only</button>
+    </div>
+    <main id="stage">
+      <section class="output" id="youtube">
+        <canvas id="youtube-picture" width="1920" height="1080" aria-label="YouTube picture"></canvas>
+        <button class="caption" popovertarget="youtube-settings">
+          <i id="youtube-warning" hidden></i><b>YouTube</b><span id="youtube-camera-name"></span
+          ><svg><use href="#i-down" /></svg>
+        </button>
+      </section>
+      <section class="output" id="instagram">
+        <canvas id="instagram-picture" width="1080" height="1920" aria-label="Instagram picture"></canvas>
+        <button class="caption" popovertarget="instagram-settings">
+          <i id="instagram-warning" hidden></i><b>Instagram</b><span id="instagram-camera-name"></span
+          ><svg><use href="#i-down" /></svg>
+        </button>
+      </section>
+    </main>
+    <footer id="control-bar">
+      <div class="group">
+        <button class="tool" popovertarget="microphone-settings" aria-label="Microphone" title="Microphone">
+          <svg><use href="#i-mic" /></svg><span id="sound-level"><i id="sound-level-bar"></i></span>
+        </button>
+      </div>
+      <div id="controls-home">
+        <div class="controls" id="controls">
+          <div class="segmented" role="group" aria-label="View">
+            <button class="scene" data-scene="cam" aria-pressed="true" title="Only you">
+              <svg><use href="#i-cam" /></svg><span>Me</span>
+            </button>
+            <button class="scene" data-scene="present" aria-pressed="false" title="Screen and you">
+              <svg><use href="#i-both" /></svg><span>Screen + me</span>
+            </button>
+            <button class="scene" data-scene="screen" aria-pressed="false" title="Only the screen">
+              <svg><use href="#i-screen" /></svg><span>Screen</span>
+            </button>
+            <button class="scene" data-scene="ipad" aria-pressed="false" title="iPad and you">
+              <svg><use href="#i-ipad" /></svg><span>iPad + me</span>
+            </button>
+          </div>
+          <button id="record" disabled title="Record or stop"><span id="record-label">Record</span></button>
+          <button id="change-share" hidden>Change screen</button>
+        </div>
+      </div>
+      <div class="group">
+        <button class="tool" id="swap-cameras" aria-label="Swap cameras" title="Swap cameras">
+          <svg><use href="#i-swap" /></svg>
+        </button>
+        <button
+          class="tool"
+          id="float-controls"
+          aria-label="Float the controls above your slides"
+          title="Float the controls above your slides"
+        >
+          <svg><use href="#i-float" /></svg>
+        </button>
+        <button class="tool" popovertarget="settings" aria-label="Settings" title="Settings">
+          <svg><use href="#i-set" /></svg>
+        </button>
+      </div>
+    </footer>
+    <div popover id="youtube-settings">
+      <label class="field">Camera for YouTube<select id="youtube-camera"></select></label>
+      <label class="field"><span>Position</span><input id="youtube-position" type="range" min="0" max="100" /></label>
+      <label class="field"
+        ><span>Sound delay<b id="youtube-sound-delay-value"></b></span
+        ><input id="youtube-sound-delay" type="range" min="0" max="500" step="10"
+      /></label>
+      <button id="youtube-rotate" class="button">Rotate picture</button>
+      <p class="hint" id="youtube-detail"></p>
+    </div>
+    <div popover id="instagram-settings">
+      <label class="field">Camera for Instagram<select id="instagram-camera"></select></label>
+      <label class="field"><span>Position</span><input id="instagram-position" type="range" min="0" max="100" /></label>
+      <label class="field"
+        ><span>Sound delay<b id="instagram-sound-delay-value"></b></span
+        ><input id="instagram-sound-delay" type="range" min="0" max="500" step="10"
+      /></label>
+      <button id="instagram-rotate" class="button">Rotate picture</button>
+      <p class="hint" id="instagram-detail"></p>
+    </div>
+    <div popover id="microphone-settings">
+      <label class="field">Microphone<select id="microphone"></select></label>
+      <p class="hint">Both videos use this microphone.</p>
+    </div>
+    <div popover id="settings">
+      <label class="field"
+        >YouTube, screen + me<select id="screen-layout">
+          <option value="corner">Full screen, me bottom right</option>
+          <option value="bl">Full screen, me bottom left</option>
+          <option value="tr">Full screen, me top right</option>
+          <option value="tl">Full screen, me top left</option>
+          <option value="side">Screen and me side by side</option>
+        </select></label
+      ><label class="field"
+        >YouTube, iPad + me<select id="ipad-layout">
+          <option value="corner">Full screen, me bottom right</option>
+          <option value="bl">Full screen, me bottom left</option>
+          <option value="tr">Full screen, me top right</option>
+          <option value="tl">Full screen, me top left</option>
+          <option value="side">Screen and me side by side</option>
+        </select></label
+      >
+      <label class="field"
+        >Instagram<select id="instagram-layout">
+          <option value="me">Only me, screen as its own file</option>
+          <option value="stack">Screen on top, me below</option>
+        </select></label
+      >
+      <label class="check">3-second countdown<input id="countdown-enabled" type="checkbox" /></label>
+      <button id="edit-shortcuts" class="button button-with-arrow">
+        Shortcuts<svg><use href="#i-next" /></svg>
+      </button>
+    </div>
+    <div id="start">
+      <div class="shape" aria-hidden="true"><i></i><i></i></div>
+      <h1>Record for YouTube and Instagram together</h1>
+      <p>Every take is saved in your folder on this Mac. Nothing is uploaded.</p>
+      <button id="turn-on" class="primary">Turn on camera and mic</button>
+    </div>
+    <div id="message" role="status"></div>
+    <div id="countdown" aria-live="assertive"></div>
+    <dialog id="save-dialog">
+      <h2 id="take-heading">Take ready</h2>
+      <p id="take-summary"></p>
+      <div id="take-videos"></div>
+      <label class="field" for="video-title">Title of the video</label
+      ><input
+        id="video-title"
+        type="text"
+        autocomplete="off"
+        list="earlier-titles"
+        placeholder="Untitled"
+        aria-describedby="save-location"
+      /><datalist id="earlier-titles"></datalist>
+      <p id="save-location" role="status"></p>
+      <p id="save-error" role="alert"></p>
+      <progress id="save-progress" max="1" value="0" hidden></progress>
+      <div class="row">
+        <button id="save-take" class="primary">Save</button
+        ><button id="change-folder" class="button" hidden>Change main folder</button
+        ><button id="discard-take" class="quiet">Discard</button>
+      </div>
+    </dialog>
+    <dialog id="shortcuts-dialog" aria-labelledby="shortcuts-heading">
+      <h2 id="shortcuts-heading">Shortcuts</h2>
+      <p>Click a key, then press the new one.</p>
+      <div id="shortcut-list"></div>
+      <p id="shortcut-message" role="status"></p>
+      <div class="row">
+        <button id="shortcuts-done" class="primary">Done</button
+        ><button id="shortcuts-reset" class="quiet">Reset to default</button>
+      </div>
+    </dialog>
+    <script src="recorder.js?v=10"></script>
+  </body>
+</html>
